@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pune Live Rates</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-gold">
+    <div class="app-container">
+        <header>
+            <div class="header-left">
+                <h1 id="main-title">Live Gold Rates</h1>
+                <p class="subtitle">Pune, Maharashtra</p>
+            </div>
+            <div class="header-right">
+                <div class="date-badge" id="current-date">Loading date...</div>
+                <div class="status-indicator">
+                    <span class="blinking-dot"></span> <span id="status-text">Fetching Live Data...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" id="btn-gold" onclick="setTheme('gold')">Gold Rates</button>
+            <button class="tab-btn" id="btn-silver" onclick="setTheme('silver')">Silver Rates</button>
+        </div>
+
+        <section class="hero-cards">
+            <div class="card metal-card">
+                <div class="card-header">
+                    <h2 id="card1-title">24K Gold</h2>
+                    <span class="tag" id="card1-tag">Pure Gold (99.9%)</span>
+                </div>
+                <div class="price-container">
+                    <span class="currency">₹</span>
+                    <span class="price" id="price-card1">--</span>
+                    <span class="unit" id="unit-card1">/ 10g</span>
+                </div>
+                <div class="trend" id="trend-card1">
+                    <span>--</span>
+                </div>
+            </div>
+
+            <div class="card metal-card secondary-card">
+                <div class="card-header">
+                    <h2 id="card2-title">22K Gold</h2>
+                    <span class="tag secondary-tag" id="card2-tag">Standard (91.6%)</span>
+                </div>
+                <div class="price-container">
+                    <span class="currency">₹</span>
+                    <span class="price" id="price-card2">--</span>
+                    <span class="unit" id="unit-card2">/ 10g</span>
+                </div>
+                <div class="trend" id="trend-card2">
+                    <span>--</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="variance-section">
+            <div class="section-title">
+                <h2>5-Day Variance History</h2>
+                <button class="refresh-btn" onclick="fetchLiveRates()">↻ Refresh Rates</button>
+            </div>
+            
+            <div class="grid-container">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th id="th-main">24K Gold (10g)</th>
+                            <th id="th-main-var">24K Variance</th>
+                            <th id="th-sub">22K Gold (10g)</th>
+                            <th id="th-sub-var">22K Variance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr><td colspan="5" style="text-align:center">Loading history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
